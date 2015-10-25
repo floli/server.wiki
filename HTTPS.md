@@ -7,7 +7,9 @@ To enable https for your domain, place certificate and key at the following loca
 ```
 e.g.
 ```
-/home/flo/centershock.net/ssl/centeshock.net.cert
+/home/flo/centershock.net/ssl/centershock.net.cert
 /home/flo/centershock.net/ssl/centershock.net.key
 ```
 HTTPS will be enabled at the next config generation cycle.
+
+**IMPORTANT:** Don't forget to set your key's permissions to something NOT world- and group readable, e.g. user `chmod go-rw key`.
