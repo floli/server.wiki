@@ -46,3 +46,11 @@ Damit der POP3/IMAP Server auf die E-Mails zugreifen kann, müssen diese in eine
 Wichtig ist zu beachten, dass der verwendete IMAP/POP3 Server courier nur auf Maildirs zugreifen kann. Verwaltet werden Accounts mit genauso wie FTP Zugänge mit dem Programm account. z.B.
 
 `account mailbox add -l LOGIN -p PASSWORD -d MAILDIR`
+
+## MUA Configuration
+For configuration of your mail user agent use:
+
+* Server: astarte.centershock.net (any host that resolves to that IP works, but the certificate common name is that one)
+* Authentication: whatever you have chosen
+* Passwort Encryption: PLAIN or no encryption (the server can't handle encrypted passworts, since they are not saved in cleartext, anyway it's not needed, since we use stream encryption)
+* Encryption: TLS or STARTTLS
