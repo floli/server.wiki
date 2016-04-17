@@ -1,4 +1,4 @@
-# Let's encrypt
+# Let's Encrypt
 
 See also: [HTTPS](HTTPS)
 
