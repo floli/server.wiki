@@ -27,7 +27,7 @@ The official letsencrypt client can't be used since it required root privileges.
 
 ## TODO
 
-1. Make rebuildConfig to automatically restart apache
+1. Make rebuildConfig to automatically restart apache DONE
 
 2. Make apache to react graceful to faulty certificates
 
