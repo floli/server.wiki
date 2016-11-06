@@ -11,7 +11,7 @@ The official letsencrypt client can't be used since it required root privileges.
     ```
     openssl genrsa 4096 > account.key
     openssl genrsa 4096 > DOMAIN.key
-    openssl req -new -sha256 -key DOMAIN.key -subj "/CN=domain" > DOMAIN.csr
+    openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" > DOMAIN.csr
     ```
 4. Create directory for the challenge
 
