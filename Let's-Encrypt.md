@@ -10,8 +10,8 @@ The official letsencrypt client can't be used since it required root privileges.
 
     ```
     openssl genrsa 4096 > account.key
-    openssl genrsa 4096 > domain.key
-    openssl req -new -sha256 -key domain.key -subj "/CN=domain" > domain.csr
+    openssl genrsa 4096 > DOMAIN.key
+    openssl req -new -sha256 -key DOMAIN.key -subj "/CN=domain" > DOMAIN.csr
     ```
 4. Create directory for the challenge
 
@@ -21,7 +21,7 @@ The official letsencrypt client can't be used since it required root privileges.
 5. Sign certificate
 
     ```
-    python ~/acme-tiny/acme_tiny.py --account-key account.key --csr domain.csr --acme-dir ../pub/.well-known/acme-challenge > domain.cert
+    python ~/acme-tiny/acme_tiny.py --account-key account.key --csr DOMAIN.csr --acme-dir ../pub/.well-known/acme-challenge > DOMAIN.cert
    ```
 6. Wait for Apache to be restarted (at the moment: tell root to restart)
 
