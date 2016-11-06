@@ -4,7 +4,7 @@ See also: [HTTPS](HTTPS)
 
 The official letsencrypt client can't be used since it required root privileges. There are a number of alternative ACME clients. This tutorial uses [acme-tiny](https://github.com/diafygi/acme-tiny) and follows its README.
 
-Replace DOMAIN with your domain, e.g. "xgm.de".
+Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 
 1. ```git clone https://github.com/diafygi/acme-tiny```
 2. ```cd DOMAIN/ssl```
@@ -34,3 +34,36 @@ Replace DOMAIN with your domain, e.g. "xgm.de".
 2. Make apache to react graceful to faulty certificates
 
 3. Write script to automate that in a cronjob.
+
+## How it should look like
+```
+flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 > account.key
+Generating RSA private key, 4096 bit long modulus
+..........................................++
+.......................++
+e is 65537 (0x10001)
+flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 > xgm.de.key
+Generating RSA private key, 4096 bit long modulus
+......................................++
+.............................++
+e is 65537 (0x10001)
+
+flindner@astarte ~/xgm.de/ssl % openssl req -new -sha256 -key xgm.de.key -subj "/CN=xgm.de" > xgm.de.csr
+
+flindner@astarte ~/xgm.de/ssl % mkdir -p ../pub/.well-known/acme-challenge
+
+flindner@astarte ~/xgm.de/ssl % python ~/software/acme-tiny/acme_tiny.py --account-key account.key --csr xgm.de.csr --acme-dir ../pub/.well-known/acme-challenge > xgm.de.cert
+Parsing account key...
+Parsing CSR...
+Registering account...
+Registered!
+Verifying xgm.de...
+xgm.de verified!
+Signing certificate...
+Certificate signed!
+
+flindner@astarte ~/xgm.de/ssl % ll
+-rw-r--r-- 1 flindner flindner 2118 Nov  6 12:39 xgm.de.cert
+-rw-r--r-- 1 flindner flindner 1582 Nov  6 12:38 xgm.de.csr
+-rw------- 1 flindner flindner 3247 Nov  6 12:37 xgm.de.key
+```
