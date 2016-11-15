@@ -15,6 +15,7 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
     openssl genrsa 4096 > DOMAIN.key
     openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" > DOMAIN.csr
     ```
+    Make the key readable only for the user: ```chmod go= DOMAIN.key```
 4. Create directory for the challenge
 
     ```
@@ -48,6 +49,8 @@ Generating RSA private key, 4096 bit long modulus
 ......................................++
 .............................++
 e is 65537 (0x10001)
+
+flindner@astarte ~/xgm.de/ssl % chmod go= xgm.de.key
 
 flindner@astarte ~/xgm.de/ssl % openssl req -new -sha256 -key xgm.de.key -subj "/CN=xgm.de" > xgm.de.csr
 
