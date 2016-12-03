@@ -15,3 +15,5 @@ To stop the syncing create a file ```STOP_SYNC``` in your home
 
 ``` touch $HOME/STOP_SYNC```
 (on venus)
+
+```STOP_SYNC``` files from the previous server relocation have been removed.
