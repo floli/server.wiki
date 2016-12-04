@@ -11,11 +11,11 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 3. Create keys and certificate signing request (CSR)
 
     ```
-    openssl genrsa 4096 > account.key
-    openssl genrsa 4096 > DOMAIN.key
+    openssl genrsa 4096 > account.key && chmod go= account.key
+    openssl genrsa 4096 > DOMAIN.key && chmod go= DOMAIN.key
     openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" > DOMAIN.csr
     ```
-    Make the key readable only for the user: ```chmod go= DOMAIN.key```
+    Dont't forget to make both keys readable only for the user: ```chmod go= DOMAIN.key```
 4. Create directory for the challenge
 
     ```
