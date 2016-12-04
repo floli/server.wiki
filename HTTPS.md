@@ -17,7 +17,7 @@ HTTPS will be enabled at the next config generation cycle.
 If you want to use a SSL chain file, place it in ```/home/$user/$domain/ssl/chain.pem```. This will result in a ```SSLCACertificatePath``` statement with the appropriate file for your virtual host.
 
 ## Forward to HTTPS
-To make all website visitors use HTTPS create a ```.htaccess``` in ```pub/```
+To make all website visitors use HTTPS create a ```.htaccess``` file in ```pub/```
 
 ```
 Header set Strict-Transport-Security "max-age=3600; includeSubDomains"
