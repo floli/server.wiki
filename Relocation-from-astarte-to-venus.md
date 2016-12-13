@@ -19,3 +19,10 @@ To stop the syncing create a file ```STOP_SYNC``` in your home
 The timestamp of the last sync in your home is available at ```~/LAST_SYNC```
 
 ```STOP_SYNC``` files from the previous server relocation have been removed.
+
+## MySQL
+MySQL users have been copied to the new server. Please copy your databases yourself (because only you know the right time) by using phpMyAdmin or mysqldump, e.g.
+```
+mysqldump -u USER -p DB_NAME > dump.sql  # EXPORT
+mysql -u USER -p < dump.sql # IMPORT
+```
