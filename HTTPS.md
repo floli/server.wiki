@@ -2,8 +2,8 @@
 
 To enable https for your domain, place certificate and key at the following locations:
 ```
-/home/$user/$domain/ssl/$domain.cert
-/home/$user/$domain/ssl/$domain.key
+/home/$user/$domain/ssl/DOMAIN.cert
+/home/$user/$domain/ssl/DOMAIN.key
 ```
 e.g.
 ```
@@ -13,6 +13,8 @@ e.g.
 HTTPS will be enabled at the next config generation cycle.
 
 **IMPORTANT:** Don't forget to set your key's permissions to something NOT world- and group readable, e.g. user `chmod go-rw key`.
+
+If you want to include your certificates trust chain, simply add the chain below your certificate in ```DOMAIN.cert```.
 
 ## Forward to HTTPS
 To make all website visitors use HTTPS create a ```.htaccess``` file in ```pub/```
