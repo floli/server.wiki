@@ -26,3 +26,6 @@ MySQL users have been copied to the new server. Please copy your databases yours
 mysqldump -u USER -p DB_NAME > dump.sql  # EXPORT
 mysql -u USER -p < dump.sql # IMPORT
 ```
+
+## Webmail
+The Roundcube database has not been migrated. Therefore you have to set your identity and export/import your address book, if you use it.
