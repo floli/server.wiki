@@ -29,3 +29,6 @@ mysql -u USER -p < dump.sql # IMPORT
 
 ## Webmail
 The Roundcube database has not been migrated. Therefore you have to set your identity and export/import your address book, if you use it.
+
+## Statistics
+Statistics are back and generated daily if enabled.
