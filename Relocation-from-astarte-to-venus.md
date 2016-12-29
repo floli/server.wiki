@@ -32,3 +32,6 @@ The Roundcube database has not been migrated. Therefore you have to set your ide
 
 ## Statistics
 Statistics are back and generated daily if enabled.
+
+## FTP
+The FTP server has changed and with that the format of the passwords. All FTP accounts have been deleted have to be recreated.
