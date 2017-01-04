@@ -38,3 +38,10 @@ The FTP server has changed and with that the format of the passwords. All FTP ac
 
 ## User processes
 Preferable use systemd to start at boot, see [[User Processes]]
+
+## Mailfilter
+Please have a look at your ```~/.mailfilter``` and remove references to ```/etc/adminMails``` like
+```
+ lookup($ADR, "/etc/adminMails")
+```
+it does not exist anymore.
