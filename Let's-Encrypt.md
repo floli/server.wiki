@@ -13,9 +13,9 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
     ```
     openssl genrsa 4096 -out account.key
     openssl genrsa 4096 -out DOMAIN.key
-    openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" > DOMAIN.csr
+    openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" -out DOMAIN.csr
     ```
-    Dont't forget to make both keys readable only for the user: ```chmod go= DOMAIN.key```
+
 4. Create directory for the challenge
 
     ```
