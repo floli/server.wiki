@@ -11,8 +11,8 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 3. Create keys and certificate signing request (CSR)
 
     ```
-    openssl genrsa 4096 > account.key && chmod go= account.key
-    openssl genrsa 4096 > DOMAIN.key && chmod go= DOMAIN.key
+    openssl genrsa 4096 -out account.key
+    openssl genrsa 4096 -out DOMAIN.key
     openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" > DOMAIN.csr
     ```
     Dont't forget to make both keys readable only for the user: ```chmod go= DOMAIN.key```
@@ -28,6 +28,32 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
    ```
 6. Wait for Apache to be restarted (at the moment: tell root to restart)
 
+## Multiple domains per certificate
+
+Create a configuration ```DOMAIN.conf```
+```
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+CN = primary.domain
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = primary.domain
+DNS.2 = secondary.domain
+```
+
+Now use that file to create the CSR:
+```
+openssl req -new -out DOMAIN.csr -key DOMAIN.key -config DOMAIN.conf
+```
+and proceed as usual.
+
 ## TODO
 
 1. Make rebuildConfig to automatically restart apache DONE
@@ -38,13 +64,13 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 
 ## How it should look like
 ```
-flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 > account.key
+flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 -out account.key
 Generating RSA private key, 4096 bit long modulus
 ..........................................++
 .......................++
 e is 65537 (0x10001)
 
-flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 > xgm.de.key
+flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 -out xgm.de.key
 Generating RSA private key, 4096 bit long modulus
 ......................................++
 .............................++
