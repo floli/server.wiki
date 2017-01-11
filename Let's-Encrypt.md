@@ -11,8 +11,8 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 3. Create keys and certificate signing request (CSR)
 
     ```
-    openssl genrsa 4096 -out account.key
-    openssl genrsa 4096 -out DOMAIN.key
+    openssl genrsa -out account.key 4096
+    openssl genrsa -out DOMAIN.key 4096
     openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" -out DOMAIN.csr
     ```
 
