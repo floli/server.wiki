@@ -23,4 +23,6 @@ Restart=always
 [Install]
 WantedBy=default.target
 ```
-in ```~/.config/systemd/user/emacs.service``` and execute ```systemctl --user enable emacs.service```. A good introduction is the Arch wiki (https://wiki.archlinux.org/index.php/Systemd, https://wiki.archlinux.org/index.php/Systemd/User)
+in ```~/.config/systemd/user/emacs.service``` and execute ```systemctl --user enable emacs.service```. For the first time, you need to ask root to enable linger, so that your session is started at boot.
+
+A good introduction is the Arch wiki (https://wiki.archlinux.org/index.php/Systemd, https://wiki.archlinux.org/index.php/Systemd/User)
