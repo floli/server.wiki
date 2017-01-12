@@ -25,8 +25,16 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 
     ```
     python ~/acme-tiny/acme_tiny.py --account-key account.key --csr DOMAIN.csr --acme-dir ../pub/.well-known/acme-challenge > DOMAIN.cert
-   ```
-6. Wait for Apache to be restarted (at the moment: tell root to restart)
+    ```
+
+6. Add the Let's Encrypt trust chain:
+    ```
+    wget https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem
+    wget https://letsencrypt.org/certs/letsencryptauthorityx3.pem
+    cat lets-encrypt-x3-cross-signed.pem >> DOMAIN.cert
+    cat letsencryptauthorityx3.pem >> DOMAIN.cert
+    ```
+7. Wait for Apache to be restarted (at the moment: tell root to restart)
 
 ## Multiple domains per certificate
 
@@ -64,13 +72,13 @@ and proceed as usual.
 
 ## How it should look like
 ```
-flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 -out account.key
+flindner@astarte ~/xgm.de/ssl % openssl genrsa -out account.key 4096
 Generating RSA private key, 4096 bit long modulus
 ..........................................++
 .......................++
 e is 65537 (0x10001)
 
-flindner@astarte ~/xgm.de/ssl % openssl genrsa 4096 -out xgm.de.key
+flindner@astarte ~/xgm.de/ssl % openssl genrsa -out xgm.de.key 4096
 Generating RSA private key, 4096 bit long modulus
 ......................................++
 .............................++
