@@ -68,7 +68,7 @@ and proceed as usual.
 
 2. Make apache to react graceful to faulty certificates
 
-3. Write script to automate that in a cronjob.
+3. Write script to automate that in a cronjob. DONE
 
 ## How it should look like
 ```
@@ -104,4 +104,44 @@ flindner@astarte ~/xgm.de/ssl % ll
 -rw-r--r-- 1 flindner flindner 2118 Nov  6 12:39 xgm.de.cert
 -rw-r--r-- 1 flindner flindner 1582 Nov  6 12:38 xgm.de.csr
 -rw------- 1 flindner flindner 3247 Nov  6 12:37 xgm.de.key
+```
+
+## Automate the process
+this is an example how the process could be automated using a systemd timer.
+
+```
+% cat software/bin/letsencrypt-renew-xgm.de.sh
+#!/bin/sh
+
+set -e
+
+python ~/software/acme-tiny/acme_tiny.py --account-key account.key --csr xgm.de.csr --acme-dir ../pub/.well-known/acme-challenge > xgm.de.cert
+
+cat lets-encrypt-x3-cross-signed.pem >> xgm.de.cert
+cat letsencryptauthorityx3.pem >> xgm.de.cert
+```
+```
+% cat .config/systemd/user/letsencrypt-xgm.de.service
+[Unit]
+Description=Renew certificate for xgm.de
+
+[Service]
+Type = oneshot
+WorkingDirectory = /home/flindner/xgm.de/ssl
+ExecStart = /home/flindner/software/bin/letsencrypt-renew-xgm.de.sh
+```
+```
+% cat .config/systemd/user/letsencrypt-xgm.de.timer  
+[Unit]
+Description=Timer to renew xgm.de certificate
+
+[Timer]
+OnCalendar = monthly
+AccuracySec = 1h
+
+[Install]
+WantedBy=default.target
+```
+```
+% systemctl --user enable letsencrypt-xgm.de.timer
 ```
