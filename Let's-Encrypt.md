@@ -145,3 +145,4 @@ WantedBy=default.target
 ```
 % systemctl --user enable letsencrypt-xgm.de.timer
 ```
+Ask root to enable linger, as described in [[User Processes]]
