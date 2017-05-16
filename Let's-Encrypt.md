@@ -2,11 +2,10 @@
 
 See also: [HTTPS](HTTPS)
 
-The official letsencrypt client can't be used since it required root privileges. There are a number of alternative ACME clients. This tutorial uses [acme-tiny](https://github.com/diafygi/acme-tiny) and follows its README.
+The official letsencrypt client can't be used since it required root privileges. There are a number of alternative ACME clients. This tutorial uses [acme-tiny](https://github.com/diafygi/acme-tiny) and follows its README. A forked version of```acme-tiny``` is installed in ```/usr/local/acme-tiny```
 
 Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 
-1. ```git clone https://github.com/diafygi/acme-tiny```
 2. ```cd DOMAIN/ssl```
 3. Create keys and certificate signing request (CSR)
 
