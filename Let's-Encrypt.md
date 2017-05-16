@@ -117,42 +117,16 @@ flindner@astarte ~/xgm.de/ssl % ll
 ```
 
 ## Automate the process
-this is an example how the process could be automated using a systemd timer.
+To time a monthly renewal:
+1. Enable the timer: ```systemctl --user enable letsencrypt-renew@DOMAIN.timer```
+2. Start the timer: ```systemctl --user start letsencrypt-renew@DOMAIN.timer```
+3. Check: 
+```
+% systemctl --user list-timers
+NEXT                          LEFT                LAST PASSED UNIT                           ACTIVATES
+Thu 2017-06-01 00:00:00 CEST  2 weeks 1 days left n/a  n/a    letsencrypt-renew@xgm.de.timer letsencrypt-renew@xgm.de.service
 
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
 ```
-% cat software/bin/letsencrypt-renew-xgm.de.sh
-#!/bin/sh
-
-set -e
-
-python ~/software/acme-tiny/acme_tiny.py --account-key account.key --csr xgm.de.csr --acme-dir ../pub/.well-known/acme-challenge > xgm.de.cert
-
-cat lets-encrypt-x3-cross-signed.pem >> xgm.de.cert
-cat letsencryptauthorityx3.pem >> xgm.de.cert
-```
-```
-% cat .config/systemd/user/letsencrypt-xgm.de.service
-[Unit]
-Description=Renew certificate for xgm.de
-
-[Service]
-Type = oneshot
-WorkingDirectory = /home/flindner/xgm.de/ssl
-ExecStart = /home/flindner/software/bin/letsencrypt-renew-xgm.de.sh
-```
-```
-% cat .config/systemd/user/letsencrypt-xgm.de.timer  
-[Unit]
-Description=Timer to renew xgm.de certificate
-
-[Timer]
-OnCalendar = monthly
-AccuracySec = 1h
-
-[Install]
-WantedBy=default.target
-```
-```
-% systemctl --user enable letsencrypt-xgm.de.timer
-```
-Ask root to enable linger, as described in [[User Processes]]
+4. Ask root to enable linger, as described in [[User Processes]]
