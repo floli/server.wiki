@@ -61,13 +61,26 @@ openssl req -new -out DOMAIN.csr -key DOMAIN.key -config DOMAIN.conf
 ```
 and proceed as usual.
 
-## TODO
-
-1. Make rebuildConfig to automatically restart apache DONE
-
-2. Make apache to react graceful to faulty certificates
-
-3. Write script to automate that in a cronjob. DONE
+## Renew certificate
+Let's Encrypt certificates have a very limited, they need to renewed regularly. To renew use ```letsencrypt-renew domain.tld``` which does all the steps above. Note, that for the time, you still need to create the CSR and the key as well as the challenge directory.
+Example
+```
+% letsencrypt-renew xgm.de
+Parsing account key...
+Parsing CSR...
+Registering account...
+Already registered!
+Verifying xgm.de...
+xgm.de verified!
+Signing certificate...
+Certificate signed!
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  1647  100  1647    0     0  33923      0 --:--:-- --:--:-- --:--:-- 34312
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  2013  100  2013    0     0  44711      0 --:--:-- --:--:-- --:--:-- 45750
+```
 
 ## How it should look like
 ```
@@ -83,13 +96,11 @@ Generating RSA private key, 4096 bit long modulus
 .............................++
 e is 65537 (0x10001)
 
-flindner@astarte ~/xgm.de/ssl % chmod go= xgm.de.key
-
-flindner@astarte ~/xgm.de/ssl % openssl req -new -sha256 -key xgm.de.key -subj "/CN=xgm.de" > xgm.de.csr
+flindner@astarte ~/xgm.de/ssl % openssl req -new -sha256 -key xgm.de.key -subj "/CN=xgm.de" -out xgm.de.csr
 
 flindner@astarte ~/xgm.de/ssl % mkdir -p ../pub/.well-known/acme-challenge
 
-flindner@astarte ~/xgm.de/ssl % python ~/software/acme-tiny/acme_tiny.py --account-key account.key --csr xgm.de.csr --acme-dir ../pub/.well-known/acme-challenge > xgm.de.cert
+flindner@astarte ~/xgm.de/ssl % python /usr/local/acme-tiny/acme_tiny.py --account-key account.key --csr xgm.de.csr --acme-dir ../pub/.well-known/acme-challenge > xgm.de.cert
 Parsing account key...
 Parsing CSR...
 Registering account...
