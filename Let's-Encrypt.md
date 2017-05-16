@@ -23,7 +23,7 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 4. Sign certificate
 
     ```
-    python ~/acme-tiny/acme_tiny.py --account-key account.key --csr DOMAIN.csr --acme-dir ../pub/.well-known/acme-challenge > DOMAIN.cert
+    python /usr/local/acme-tiny/acme_tiny.py --account-key account.key --csr DOMAIN.csr --acme-dir ../pub/.well-known/acme-challenge > DOMAIN.cert
     ```
 
 5. Add the Let's Encrypt trust chain:
