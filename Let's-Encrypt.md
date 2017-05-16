@@ -6,8 +6,8 @@ The official letsencrypt client can't be used since it required root privileges.
 
 Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
 
-2. ```cd DOMAIN/ssl```
-3. Create keys and certificate signing request (CSR)
+1. ```cd DOMAIN/ssl```
+2. Create keys and certificate signing request (CSR)
 
     ```
     openssl genrsa -out account.key 4096
@@ -15,25 +15,25 @@ Replace ```DOMAIN``` with your domain, e.g. ```xgm.de```.
     openssl req -new -sha256 -key DOMAIN.key -subj "/CN=DOMAIN" -out DOMAIN.csr
     ```
 
-4. Create directory for the challenge
+3. Create directory for the challenge
 
     ```
     mkdir -p ../pub/.well-known/acme-challenge
     ```
-5. Sign certificate
+4. Sign certificate
 
     ```
     python ~/acme-tiny/acme_tiny.py --account-key account.key --csr DOMAIN.csr --acme-dir ../pub/.well-known/acme-challenge > DOMAIN.cert
     ```
 
-6. Add the Let's Encrypt trust chain:
+5. Add the Let's Encrypt trust chain:
     ```
     wget https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem
     wget https://letsencrypt.org/certs/letsencryptauthorityx3.pem
     cat lets-encrypt-x3-cross-signed.pem >> DOMAIN.cert
     cat letsencryptauthorityx3.pem >> DOMAIN.cert
     ```
-7. Wait for Apache to be restarted (at the moment: tell root to restart)
+6. Wait for Apache to be restarted (at the moment: tell root to restart)
 
 ## Multiple domains per certificate
 
