@@ -31,7 +31,7 @@ to "$MDIR/$LOGNAME"
 ```
 Die erste Zeile definiert die Variable MDIR, sie dient nur zur Schreiberleichterung. In den beiden darauffolgenden Spachen wird die Empfängeradresse aus dem X-Original-To-Header extrahiert und sichergestellt, dass sie immer in Kleinbuchstaben vorliegt.
 
-Jedem Systembenutzer ist automatisch gleichnamige eine Mail Adresse zugeordnet. Es ist wichtig, dass diese auch tatsächlich gelesen wird. Will man über den Server keine E-Mails empfangen können sie mit `to "! user@host.tld` an eine externe Adresse weitergeleitet werden.
+Jedem Systembenutzer ist automatisch eine gleichnamige eine Mail Adresse zugeordnet. Es ist wichtig, dass diese auch tatsächlich gelesen wird. Will man über den Server keine E-Mails empfangen können sie mit `to "! user@host.tld` an eine externe Adresse weitergeleitet werden.
 
 Die letzte Zeile stellt alle E-Mails an eine Maildir zu, welches den Namen des Systembenutzers entspricht
 
@@ -50,7 +50,7 @@ Wichtig ist zu beachten, dass der verwendete IMAP/POP3 Server courier nur auf Ma
 ## MUA Configuration
 For configuration of your mail user agent use:
 
-* Server: astarte.centershock.net (any host that resolves to that IP works, but the certificate common name is that one)
+* Server: venus.centershock.net (any host that resolves to that IP works, but the certificate common name is that one)
 * Authentication: whatever you have chosen
 * Passwort Encryption: PLAIN or no encryption (the server can't handle encrypted passworts, since they are not saved in cleartext, anyway it's not needed, since we use stream encryption)
 * Encryption: TLS or STARTTLS
